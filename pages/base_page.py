@@ -35,3 +35,10 @@ class BasePage:
 
     def current_url(self):
         return self.driver.current_url
+
+    def get_alert_text(self):
+        """Wait for a JavaScript alert, read its text, and close it."""
+        alert = self.wait.until(EC.alert_is_present())
+        text = alert.text
+        alert.accept()
+        return text
