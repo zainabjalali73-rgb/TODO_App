@@ -2,7 +2,6 @@ from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
 
-
 class LoginPage(BasePage):
     # Locators
     USER_ID = (By.ID, "uid")
@@ -26,3 +25,8 @@ class LoginPage(BasePage):
 
     def go_to_register(self):
         self.click(self.REGISTER_LINK)
+
+    def get_all_flash_messages(self):
+        self.find(self.FLASH_MESSAGE)  # wait until at least one message shows
+        elements = self.driver.find_elements(*self.FLASH_MESSAGE)
+        return [element.text for element in elements]
