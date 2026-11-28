@@ -9,3 +9,6 @@
 __pycache__/
 .vs/
 server.py
+venv/
+__pycache__/
+.pytest_cache/
