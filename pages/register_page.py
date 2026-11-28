@@ -29,3 +29,6 @@ class RegisterPage(BasePage):
 
     def go_to_login(self):
         self.click(self.SIGN_IN_LINK)
+
+    def enter_first_name(self, first_name):
+        self.type(self.FIRST_NAME, first_name)
